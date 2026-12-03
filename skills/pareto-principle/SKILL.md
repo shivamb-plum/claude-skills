@@ -1,6 +1,6 @@
 ---
 name: pareto-principle
-description: Format a response so the vital 20% that carries 80% of the message comes first, then the rest compactly. Use to rewrite an output Claude already gave ("rewrite that", "shorten this", "use the pareto format", "lead with the key points") or to answer a new request in that format. Subskills: create_doc, create_readme, create_slack_message, last_message. Also triggers on "80/20" and "pareto".
+description: Format a response so the vital 20% that carries 80% of the message comes first, then the rest compactly. Use to rewrite an output Claude already gave ("rewrite that", "shorten this", "use the pareto format", "lead with the key points") or to answer a new request in that format. Includes subskills create_doc, create_readme, create_slack_message and last_message. Also triggers on "80/20" and "pareto".
 ---
 
 # Pareto principle (response format)
