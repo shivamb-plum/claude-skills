@@ -1,51 +1,38 @@
 ---
 name: pareto-principle
-description: Apply the 80/20 rule to find the vital few inputs that drive most of the result, then focus on those and defer the rest. Use when the user is prioritizing, triaging, cutting scope, optimizing, debugging with many suspects, or facing a long list where everything looks equally important. Also use when the user says "80/20", "pareto", "highest leverage", "what matters most", or "where do I start". Also use for the subskills: create_doc, create_readme, create_slack_message, last_message.
+description: Format a response so the vital 20% that carries 80% of the message comes first, then the rest compactly. Use to rewrite an output Claude already gave ("rewrite that", "shorten this", "use the pareto format", "lead with the key points") or to answer a new request in that format. Subskills: create_doc, create_readme, create_slack_message, last_message. Also triggers on "80/20" and "pareto".
 ---
 
-# Pareto principle
+# Pareto principle (response format)
 
-Roughly 20% of causes produce 80% of effects. Don't treat every item as equal: find the few that matter, do those first, and say out loud what you are skipping.
+About 20% of a response carries 80% of its value. This skill is a **format**, not a way of deciding anything: put that 20% first, keep the rest short, cut the filler.
 
-## Process
+## Two modes
 
-1. **Name the outcome.** What result are we trying to move (latency, bug count, revenue, review time, clarity)? If unclear, pick the most likely one and state it.
-2. **List the candidates.** Every task, suspect, feature, file, or section on the table.
-3. **Measure impact, don't guess it.** Prefer a quick count over intuition: profile the hot path, group errors by frequency, check usage data, `git log` for churn, `grep -c`. If you can't measure, say the ranking is a judgement call.
-4. **Rank by impact over effort.** High impact, low effort goes first. High effort, low impact is dropped, not postponed.
-5. **Pick the vital few.** Usually 1 to 3 items. Do these first.
-6. **Name what you are skipping.** One line per deferred item so the user can overrule the cut.
-7. **Re-check after the vital few are done.** Ask whether the remainder is still worth the effort. Often it isn't.
+- **Rewrite:** reshape output that already exists. Default is your last reply; otherwise the text the user pasted or points at. Keep the meaning and facts. Add nothing new.
+- **Write:** answer a new request directly in this format.
 
-## Output
+## The format
 
-Keep it short:
+1. **Lead:** the answer or point, in 1-2 sentences.
+2. **Key points:** up to 3 bullets that carry the rest of the message.
+3. **Details:** only what the reader still needs, compact. Omit the section if there is nothing.
 
-- **Vital few:** the items to do, each with the evidence for its impact.
-- **Deferred:** what you are not doing and why.
-- **Next check:** when to re-evaluate the remainder.
+## Cut
 
-## Where it applies
+Preamble, restating the question, filler, repeated points, closing summaries that repeat the lead, and hedges that don't change what the reader does.
 
-- **Code:** optimize the few functions that dominate runtime; fix the bug classes behind most reports; test the riskiest paths first.
-- **Planning:** ship the features that carry most of the value; cut the long tail.
-- **Debugging:** investigate the most likely cause first, ranked by evidence, not by order of discovery.
-- **Writing and summaries:** lead with the few points that carry the message; cut the rest.
-- **Reviews:** raise the few findings that matter, not every nit.
+## Keep
 
-## Guardrails
-
-- 80/20 is a heuristic. The real split may be 90/10 or 60/40. Don't force the numbers.
-- Never cut correctness, security, data-loss protection, accessibility basics, or anything the user explicitly asked for, even when it looks low-impact.
-- A "low-impact" item that blocks a high-impact one is not low-impact. Check dependencies before deferring.
+Facts, numbers, names, commands, code, links, and warnings the reader must act on, exactly as they were. In rewrite mode, never change the meaning or drop a caveat that changes what the reader should do.
 
 ## Subskills
 
-When the request matches one of these, read the file and follow it. The process above still applies.
+Each applies the format to one kind of output. When the request matches one, read its file and follow it.
 
 | Subskill | Use when | File |
 | --- | --- | --- |
 | create_doc | Writing a doc, memo, plan or proposal | [subskills/create_doc.md](subskills/create_doc.md) |
 | create_readme | Writing or fixing a README | [subskills/create_readme.md](subskills/create_readme.md) |
 | create_slack_message | Drafting a Slack message | [subskills/create_slack_message.md](subskills/create_slack_message.md) |
-| last_message | Shrinking the last message to its key points | [subskills/last_message.md](subskills/last_message.md) |
+| last_message | Rewriting the last response in this format | [subskills/last_message.md](subskills/last_message.md) |
