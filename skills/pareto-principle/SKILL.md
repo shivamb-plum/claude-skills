@@ -1,6 +1,6 @@
 ---
 name: pareto-principle
-description: Apply the 80/20 rule to find the vital few inputs that drive most of the result, then focus on those and defer the rest. Use when the user is prioritizing, triaging, cutting scope, optimizing, debugging with many suspects, or facing a long list where everything looks equally important. Also use when the user says "80/20", "pareto", "highest leverage", "what matters most", or "where do I start".
+description: Apply the 80/20 rule to find the vital few inputs that drive most of the result, then focus on those and defer the rest. Use when the user is prioritizing, triaging, cutting scope, optimizing, debugging with many suspects, or facing a long list where everything looks equally important. Also use when the user says "80/20", "pareto", "highest leverage", "what matters most", or "where do I start". Also use for the subskills: create_doc, create_readme, create_slack_message, last_message.
 ---
 
 # Pareto principle
@@ -38,3 +38,14 @@ Keep it short:
 - 80/20 is a heuristic. The real split may be 90/10 or 60/40. Don't force the numbers.
 - Never cut correctness, security, data-loss protection, accessibility basics, or anything the user explicitly asked for, even when it looks low-impact.
 - A "low-impact" item that blocks a high-impact one is not low-impact. Check dependencies before deferring.
+
+## Subskills
+
+When the request matches one of these, read the file and follow it. The process above still applies.
+
+| Subskill | Use when | File |
+| --- | --- | --- |
+| create_doc | Writing a doc, memo, plan or proposal | [subskills/create_doc.md](subskills/create_doc.md) |
+| create_readme | Writing or fixing a README | [subskills/create_readme.md](subskills/create_readme.md) |
+| create_slack_message | Drafting a Slack message | [subskills/create_slack_message.md](subskills/create_slack_message.md) |
+| last_message | Shrinking the last message to its key points | [subskills/last_message.md](subskills/last_message.md) |
